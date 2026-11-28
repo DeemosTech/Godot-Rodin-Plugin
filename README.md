@@ -31,6 +31,8 @@ Copy the <code>/RodinBridge</code> folder into the <code>/addons</code> folder w
 
 Then, enable RodinBridge in Project → Project Settings → Plugins.
 
+If the editor reports `class_name isn't allowed in built-in scripts` with the `1.0.0` release archive, replace `addons/RodinBridge` with the directory from the current source and reload RodinBridge from the Plugins tab.
+
 ![RodinBridge Download](source/Download.jpg)
 
 ### Basic Usage

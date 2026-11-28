@@ -4,21 +4,15 @@ class_name RodinButtomPanel extends Control
 @onready var save_btn := %"Save GLTF"
 @onready var submit_btn := %Submit
 
-var ws_server := RBWSServer.new()
-var task_manager := RBTaskManager.new()
-
-var port_range: Array[int] = [61883, 61892]
-
 signal on_prop_changed(value, name: String)
 
 func _ready() -> void:
 	if RBUtils.in_editor(self):
 		return
-	task_manager.name = "TaskManager"
+	RBSettings.init(self)
+	var ws_server := RBWSServer.new()
 	ws_server.name = "WS Server"
-	add_child(task_manager)
 	add_child(ws_server)
-	self.ws_server.try_connect(self.port_range)
 
 	save_btn.pressed.connect(on_save_btn_click)
 	submit_btn.pressed.connect(on_submit_btn_click)

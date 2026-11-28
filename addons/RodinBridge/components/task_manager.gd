@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func timer_proc() -> void:
 	var rm_list: Array[int] = []
-	var tasks =  instance()._tasks
+	var tasks := _tasks
 	for i in range(tasks.size()):
 		var task = tasks[i]
 		if not task or task.is_finished():
