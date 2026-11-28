@@ -92,8 +92,7 @@ allow_unpress = true
 
 [sub_resource type="GDScript" id="GDScript_k65g3"]
 resource_name = "DirectTo3D"
-script/source = "@tool 
-class_name DirectTo3D extends CheckBox
+script/source = "@tool extends CheckBox
 
 func _ready() -> void:
 	%TextToBox/TextTo.option_selected.connect(display_cb)
@@ -110,8 +109,7 @@ func disable_cb(id) -> void:
 
 [sub_resource type="GDScript" id="GDScript_ejkgi"]
 resource_name = "TextInput"
-script/source = "@tool
-class_name TextInput extends LineEdit
+script/source = "@tool extends LineEdit
 
 signal option_trigger(value, prop:String)
 
@@ -128,12 +126,12 @@ func display_cb(btn: Button) -> void:
 
 [sub_resource type="GDScript" id="GDScript_y06av"]
 resource_name = "RBComptibleBrowerError"
-script/source = "@tool
-class_name RBCompatibleBrowerError extends HBoxContainer
+script/source = "@tool extends HBoxContainer
 
 func _ready() -> void:
-	var theme: Theme = RBUtils.get_editor_interface().get_editor_theme()
-	$Icon.texture = theme.get_icon(\"StatusError\", \"EditorIcons\")
+	if Engine.is_editor_hint():
+		var theme: Theme = RBUtils.get_editor_interface().get_editor_theme()
+		$Icon.texture = theme.get_icon(\"StatusError\", \"EditorIcons\")
 
 func update() -> void:
 	if RBWSServer.get_compatible_browser():
@@ -185,8 +183,7 @@ func force_gen_type_oneclick() -> void:
 
 [sub_resource type="GDScript" id="GDScript_o4pcp"]
 resource_name = "RBGenTypeBox"
-script/source = "@tool
-class_name RBGenTypeBox extends VBoxContainer
+script/source = "@tool extends VBoxContainer
 
 signal option_trigger(value, prop:String)
 
@@ -213,8 +210,7 @@ allow_unpress = true
 
 [sub_resource type="GDScript" id="GDScript_rpquq"]
 resource_name = "RBMatBox"
-script/source = "@tool 
-class_name RBMatBox extends VBoxContainer
+script/source = "@tool extends VBoxContainer
 
 signal option_trigger(value, prop:String)
 
@@ -235,8 +231,7 @@ allow_unpress = true
 
 [sub_resource type="GDScript" id="GDScript_s6rj1"]
 resource_name = "RBMatResolution"
-script/source = "@tool 
-class_name RBMatResolution extends OptionButton
+script/source = "@tool extends OptionButton
 
 func _ready() -> void:
 	%ModeOption.option_selected.connect(display_cb)
@@ -259,8 +254,7 @@ func display_cb(btn: Button) -> void:
 
 [sub_resource type="GDScript" id="GDScript_t7phj"]
 resource_name = "RBImageInputBox"
-script/source = "@tool
-class_name RBImageInputBox extends VBoxContainer
+script/source = "@tool extends VBoxContainer
 
 # 暂时不需要关联属性变更
 
@@ -273,8 +267,7 @@ func display_cb(btn: Button) -> void:
 
 [sub_resource type="GDScript" id="GDScript_vetgi"]
 resource_name = "RBRightPanel"
-script/source = "@tool
-class_name RBRightPanel extends VBoxContainer
+script/source = "@tool extends VBoxContainer
 
 func _ready() -> void:
 	%TextToBox/TextTo.option_selected.connect(display_cb)

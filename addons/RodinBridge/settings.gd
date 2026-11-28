@@ -1,6 +1,11 @@
 @tool
 class_name RBSettings extends Node
 
+const API_SETTING := "application/RodinBridge/api"
+const DEFAULT_API := "https://hyper3d.ai/?show=plugin"
+
+static var _instance: RBSettings
+
 var _settings := {
 	"task_manager_inst": RBTaskManager.new(),
 	"loader_cur_location": Vector3.ZERO,
@@ -15,44 +20,32 @@ var _settings := {
 		RBWSServer.ServerType.PLUGIN: null,
 		RBWSServer.ServerType.GAME: null,
 	},
-	"editor_interface": null
 }
 
-static func instance() -> RBSettings:
-	return ProjectSettings.get("rodin_setting_inst")
+static func init(parent: Node) -> void:
+	_instance = RBSettings.new()
+	_instance.name = "RodinSettings"
+	parent.add_child(_instance)
 
-static func init() -> void:
-	var s := ProjectSettings
-	var settings := [
-		{
-			"path": "application/RodinBridge/api",
-			"default": "https://hyper3d.ai/?show=plugin",
-			# "info": {
-			#     "name": "API URL",
-			#     "type": TYPE_STRING,
-			#     "hint": PROPERTY_HINT_ENUM,
-			#     "hint_string": "one,two,three"
-			# }
-		},
-		{
-			"path": "rodin_setting_inst",
-			"default": RBSettings.new(),
-		},
-	]
+	if not ProjectSettings.has_setting(API_SETTING):
+		ProjectSettings.set_setting(API_SETTING, DEFAULT_API)
+	ProjectSettings.set_initial_value(API_SETTING, DEFAULT_API)
+	ProjectSettings.set_as_basic(API_SETTING, true)
 
-	for setting in settings:
-		var key = setting["path"]
-		var default_value = setting["default"]
+func _ready() -> void:
+	_settings["task_manager_inst"].name = "TaskManager"
+	add_child(_settings["task_manager_inst"])
+	add_child(_settings["ctx_inst"])
+	add_child(_settings["props_inst"])
+	for client in _settings["client"].values():
+		add_child(client)
 
-		if not s.has_setting(key):
-			s.set(key, default_value)
-
-		if s.has_method("set_as_basic"):
-			s.call("set_as_basic", key, true)
-		s.set_initial_value(key, default_value)
+func _exit_tree() -> void:
+	if _instance == self:
+		_instance = null
 
 static func fetch(path: String) -> Variant:
-	return instance()._settings.get(path)
+	return _instance._settings.get(path) if is_instance_valid(_instance) else null
 
 static func push(path: String, value: Variant) -> void:
-	instance()._settings[path] = value
+	_instance._settings[path] = value

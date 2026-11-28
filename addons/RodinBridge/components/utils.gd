@@ -21,10 +21,7 @@ static func get_temp_dir() -> String:
 	return temp_dir
 
 static func get_editor_interface():
-	var interface = RBSettings.fetch("editor_interface")
-	if not interface:
-		interface = EditorInterface
-	return interface
+	return EditorInterface
 
 func find_browser_path() -> String:
 	match OS.get_name():
@@ -88,7 +85,7 @@ func open_browser(url: String) -> RBProc:
 	return proc
 
 static func get_rodin_host() -> String:
-	return ProjectSettings.get("application/RodinBridge/api")
+	return ProjectSettings.get_setting(RBSettings.API_SETTING, RBSettings.DEFAULT_API)
 
 static func in_plugin(node) -> bool:
 	var edit_sce_root = node.get_tree().edited_scene_root

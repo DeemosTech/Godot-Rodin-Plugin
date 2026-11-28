@@ -24,7 +24,8 @@ var _disconnect_sids: Dictionary = {}
 var _alive_clients: Array = []
 
 static func get_compatible_browser() -> bool:
-	return RBSettings.fetch("server").get("compatible_browser")
+	var server_pool: Variant = RBSettings.fetch("server")
+	return server_pool != null and server_pool["compatible_browser"]
 
 static func set_compatible_browser(value) -> void:
 	RBSettings.fetch("server")["compatible_browser"] = value
